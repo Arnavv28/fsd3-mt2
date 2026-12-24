@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 
-const API_URL = "http://localhost:5000";
+const API_URL = "";
 
 function App() {
   const [events, setEvents] = useState([]);

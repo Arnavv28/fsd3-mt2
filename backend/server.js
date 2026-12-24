@@ -1,6 +1,7 @@
 const express = require("express");
 const cors = require("cors");
 const dotenv = require("dotenv");
+const path = require("path");
 
 dotenv.config();
 
@@ -18,8 +19,17 @@ connectDB();
 app.use("/api/events", eventRoutes);
 app.use("/api/registrations", registrationRoutes);
 
-app.get("/", (req, res) => {
-    res.send("Campus Event Registration System API is running");
+// Serve React frontend
+app.use(express.static(path.join(__dirname, "../frontend/dist")));
+
+// Handle frontend routes
+app.use((req, res, next) => {
+    if (req.method === "GET" && !req.path.startsWith("/api/")) {
+        return res.sendFile(
+            path.join(__dirname, "../frontend/dist/index.html")
+        );
+    }
+    next();
 });
 
 const PORT = process.env.PORT || 5000;
